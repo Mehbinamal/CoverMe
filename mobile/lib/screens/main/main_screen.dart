@@ -16,17 +16,20 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int currentIndex = 0;
 
-  final pages = const [
-    HomeScreen(),
-
-    TeacherScreen(),
-
-    LeaveScreen(),
-
-    TaskScreen(),
-
-    SettingsScreen(),
+  late final List<Widget> pages = [
+    HomeScreen(
+      onOpenLeaves: () => _selectPage(2),
+      onOpenTasks: () => _selectPage(3),
+    ),
+    const TeacherScreen(),
+    const LeaveScreen(),
+    const TaskScreen(),
+    const SettingsScreen(),
   ];
+
+  void _selectPage(int index) {
+    setState(() => currentIndex = index);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,12 +38,7 @@ class _MainScreenState extends State<MainScreen> {
 
       bottomNavigationBar: NavigationBar(
         selectedIndex: currentIndex,
-
-        onDestinationSelected: (index) {
-          setState(() {
-            currentIndex = index;
-          });
-        },
+        onDestinationSelected: _selectPage,
 
         destinations: const [
           NavigationDestination(

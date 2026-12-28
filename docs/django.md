@@ -1,4 +1,6 @@
-# CoverMe
+# CoverMe — historical Django design notes
+
+> This document describes an earlier backend-centric design and is not a description of the current mobile architecture. The Flutter app currently stores its working data locally and does not call this Django backend. See the [repository README](../README.md) for the current status and roadmap.
 
 > A smart teacher substitution management system designed to simplify daily timetable adjustments in schools.
 

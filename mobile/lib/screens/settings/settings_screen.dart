@@ -29,22 +29,6 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.upload_file),
-                  title: const Text("Re-import Timetable"),
-                  subtitle: const Text(
-                    "Replace the existing timetable with a new CSV",
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text("Coming in the next update."),
-                      ),
-                    );
-                  },
-                ),
-                const Divider(height: 1),
-                ListTile(
                   leading: const Icon(Icons.delete_forever, color: Colors.red),
                   title: const Text("Reset Database"),
                   subtitle: const Text("Delete all leaves and tasks"),

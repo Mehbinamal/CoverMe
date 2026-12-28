@@ -17,7 +17,7 @@ class TeacherDetailsProvider extends ChangeNotifier {
 
     weeklyTimetable.clear();
 
-    for (int day = 1; day <= 6; day++) {
+    for (int day = 1; day <= 5; day++) {
       weeklyTimetable[day] = await _repository.getCompleteTeacherDay(
         teacher.id!,
         day,

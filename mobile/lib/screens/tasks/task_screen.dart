@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../providers/assignment_provider.dart';
 import '../../providers/task_provider.dart';
+import 'batch_assignment_screen.dart';
 import '../../services/task_share_service.dart';
 import '../../widgets/assigned_task_card.dart';
 import '../../widgets/assign_bottom_sheet.dart';
@@ -92,31 +93,50 @@ class _TaskScreenState extends State<TaskScreen> {
             ? const Center(child: CircularProgressIndicator())
             : TabBarView(
                 children: [
-                  provider.pendingTasks.isEmpty
-                      ? const Center(child: Text("No Pending Tasks"))
-                      : ListView.builder(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 0,
-                            vertical: 8,
+                  Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: FilledButton.icon(
+                            onPressed: provider.pendingTasks.isEmpty
+                                ? null
+                                : _openBatchAssignment,
+                            icon: const Icon(Icons.auto_awesome),
+                            label: const Text("Build today's assignment plan"),
                           ),
-                          itemCount: provider.pendingTasks.length,
-                          itemBuilder: (context, index) {
-                            final task = provider.pendingTasks[index];
-
-                            return TaskCard(
-                              task: task,
-                              onAssign: () {
-                                showModalBottomSheet(
-                                  context: context,
-                                  isScrollControlled: true,
-                                  builder: (_) {
-                                    return AssignBottomSheet(task: task);
-                                  },
-                                );
-                              },
-                            );
-                          },
                         ),
+                      ),
+                      Expanded(
+                        child: provider.pendingTasks.isEmpty
+                            ? const Center(child: Text("No Pending Tasks"))
+                            : ListView.builder(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 0,
+                                  vertical: 8,
+                                ),
+                                itemCount: provider.pendingTasks.length,
+                                itemBuilder: (context, index) {
+                                  final task = provider.pendingTasks[index];
+
+                                  return TaskCard(
+                                    task: task,
+                                    onAssign: () {
+                                      showModalBottomSheet(
+                                        context: context,
+                                        isScrollControlled: true,
+                                        builder: (_) {
+                                          return AssignBottomSheet(task: task);
+                                        },
+                                      );
+                                    },
+                                  );
+                                },
+                              ),
+                      ),
+                    ],
+                  ),
                   provider.assignedTasks.isEmpty
                       ? const Center(child: Text("No Assigned Tasks"))
                       : ListView.builder(
@@ -157,10 +177,19 @@ class _TaskScreenState extends State<TaskScreen> {
                             );
                           },
                         ),
-                  ],
-                ),
+                ],
+              ),
       ),
     );
   }
 
+  Future<void> _openBatchAssignment() async {
+    final accepted = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => const BatchAssignmentScreen()),
+    );
+    if (accepted == true && mounted) {
+      await context.read<TaskProvider>().loadTasks();
+    }
+  }
 }

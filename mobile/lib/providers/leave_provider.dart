@@ -70,7 +70,10 @@ class LeaveProvider extends ChangeNotifier {
     final today = DateTime.now().toIso8601String().split('T').first;
 
     if (date == today) {
-      await _taskRepository.deleteTasksForDate(today);
+      await _taskRepository.unassignTasksForTeacherOnDate(
+        teacherId: selectedTeacher!.id!,
+        date: today,
+      );
 
       await _taskService.generateTasks(date: today);
     }

@@ -6,11 +6,13 @@ import 'period_tile.dart';
 class DayTimetableCard extends StatelessWidget {
   final String dayName;
   final List<Timetable?> timetable;
+  final void Function(int period, Timetable? entry)? onPeriodTap;
 
   const DayTimetableCard({
     super.key,
     required this.dayName,
     required this.timetable,
+    this.onPeriodTap,
   });
 
   @override
@@ -32,20 +34,27 @@ class DayTimetableCard extends StatelessWidget {
             ...List.generate(timetable.length, (index) {
               final period = timetable[index];
 
-              if (period == null) {
-                return PeriodTile(
-                  period: index + 1,
-                  classroom: "",
-                  subject: "",
-                  isFree: true,
-                );
-              }
+              final periodNumber = index + 1;
+              final tile = period == null
+                  ? PeriodTile(
+                      period: periodNumber,
+                      classroom: "",
+                      subject: "",
+                      isFree: true,
+                    )
+                  : PeriodTile(
+                      period: period.period,
+                      classroom: period.classroom,
+                      subject: period.subject,
+                    );
 
-              return PeriodTile(
-                period: period.period,
-                classroom: period.classroom,
-                subject: period.subject,
-              );
+              return onPeriodTap == null
+                  ? tile
+                  : InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () => onPeriodTap!(periodNumber, period),
+                      child: tile,
+                    );
             }),
           ],
         ),
