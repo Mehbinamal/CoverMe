@@ -91,15 +91,15 @@ The mobile app does not require the Django backend to run.
 
 ## Proposed roadmap
 
-These are possible future milestones, not promises or currently implemented features.
+These are possible future milestones, not promises or currently implemented features. The current Flutter package version is 1.6.0, so the next planned minor releases begin at 1.7.0.
 
-### 1.1.0 — Offline workflow hardening
+### 1.7.0 — Offline workflow hardening
 
 - Implement timetable re-import with CSV validation and a safe replacement flow.
 - Improve recovery and user-facing error states around local data operations.
 - Add focused tests for import, leave, availability, generation, and assignment workflows.
 
-### 1.2.0 — History and data portability
+### 1.8.0 — History and data portability
 
 - Add useful leave and substitution history views.
 - Support local export and restore/backup workflows.
@@ -118,4 +118,5 @@ These are possible future milestones, not promises or currently implemented feat
 
 ## License
 
-No license is currently specified in this repository.
+CoverMe is licensed under the **MIT License**.
+See the [LICENSE](LICENSE) file for the full license text.
